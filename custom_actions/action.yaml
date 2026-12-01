@@ -6,9 +6,9 @@ inputs:
   who-to-greet:
     description: who to greet
     required: true
-    default: Hello
+    default: Friend
 
-outputs:
+outputs: # the output from this github Action is called time
   time:
     description: time of greeting
 

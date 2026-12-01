@@ -12,9 +12,9 @@ jobs: # jobs in the workflow
         id: greet
         uses: ./custom_actions
         with:
-          who-to-greet: Rajea
+          who-to-greet: Rajea # here we pass the input that will be read in the custom_actions folder
 
       - name: Show the greeting time
         env:
           GREETING_TIME: ${{ steps.greet.outputs.time }}
-        run: echo "Greeting time was $GRETTING_TIME"
+        run: echo "Greeting time was $GREETING_TIME"
