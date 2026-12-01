@@ -96,6 +96,85 @@ Go to the Actions tab on GitHub, click the latest Greeting Workflow run, then th
 
 You can see Hello, Rajea printed under Run my greeting actions. This screenshot was from before I fixed the GRETTING typo, which is why the time is blank after "Greeting time was".
 
+## Using the same action in a second workflow
+
+I made another workflow, .github/workflows/custom.yaml, that uses the exact same action but passes in a different name. The point is to show the action is reusable. I wrote the code once in custom_actions and any workflow can use it just by pointing at the folder and giving it its own input.
+
+```yaml
+steps:
+  - name: check out the repo
+    uses: actions/checkout@v6
+
+  - name: Run custom action
+    uses: ./CICD/custom_actions
+    with: # the input passed through
+      who-to-greet: Wonderful World
+```
+
+This one doesn't have an id or a step to print the time, because I'm not using the time output here, just the greeting.
+
+![Custom workflow run on GitHub Actions](custom-workflow.png)
+
+Same action, different input, so this time it prints Hello, Wonderful World.
+
+At first this workflow failed with "Invalid workflow file" because I had an extra dash before uses:, which made GitHub think the checkout was two separate steps. One of them only had a name and nothing to actually do. Every dash starts a new step, so if a line belongs to the same step it needs to line up under name: with no dash.
+
+## Running it manually with a button
+
+The other two workflows run by themselves when I push code. For this one, .github/workflows/manual-greeting.yaml, I wanted to run it myself whenever I like and type in who to greet.
+
+```yaml
+name: Manual greeting
+
+on:
+  workflow_dispatch: # enables the Run workflow button
+    inputs:
+      person:
+        description: "Who would you like to greet"
+        type: string
+        required: true
+        default: "Rajea"
+```
+
+workflow_dispatch is what adds a Run workflow button on GitHub. Pushing code doesn't start this one at all, it only runs when I click the button.
+
+The inputs part is what adds the text box. I made one input called person. The description is the question you see above the box, default is what's already filled in (Rajea), and required means it can't be left empty.
+
+```yaml
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v6
+
+      - name: Run my greeting actions
+        uses: ./CICD/custom_actions
+        with:
+          who-to-greet: ${{ inputs.person }}
+          # passes what i type into the existing action
+```
+
+The steps are the same as before, it's still my same custom action. The only difference is the name isn't written into the file anymore. ${{ inputs.person }} grabs whatever I typed in the box and passes it into the action as who-to-greet.
+
+So there are kind of two inputs here, one feeding into the other:
+
+1. person is the input to the workflow (what I type in the box on GitHub)
+2. who-to-greet is the input to my action (what index.js reads with core.getInput)
+
+### How to run it
+
+Go to the Actions tab, click Manual greeting on the left, then click Run workflow. A box pops up asking "Who would you like to greet", type a name in and press the green Run workflow button.
+
+![Run workflow button with the name box](output-manual-workflow.png)
+
+I typed in Beautiful viewer, and here's the result:
+
+![Manual greeting run showing Hello, Beautiful viewer](manual-workflow-run.png)
+
+The Run workflow button only shows up once the workflow file is on the main branch, so I had to push it first before I could see it.
+
 ## Why there's a dist folder
 
 My index.js uses the @actions/core package but GitHub doesn't install packages for you. So before pushing I run this on my mac:
