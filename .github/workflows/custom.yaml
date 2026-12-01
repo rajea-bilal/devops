@@ -1,4 +1,5 @@
 name: Custom Workflow using Custom actions
+
 on:
   push:
     paths:
@@ -7,7 +8,7 @@ on:
 
 jobs:
   build:
-    runs-on: "ubuntu-latest"
+    runs-on: ubuntu-latest
 
     steps:
       - name: check out the repo
