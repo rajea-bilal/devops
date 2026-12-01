@@ -9,6 +9,12 @@ on:
         required: true
         default: "Rajea"
 
+      greeting:
+        description: "How would you like to be greeted"
+        type: string
+        required: true
+        default: "Hi"
+
 jobs:
   greet:
     runs-on: ubuntu-latest
@@ -21,4 +27,5 @@ jobs:
         uses: ./CICD/custom_actions
         with:
           who-to-greet: ${{ inputs.person }}
+          greeting: ${{ inputs.greeting }}
           # passes what i type into the existing action
