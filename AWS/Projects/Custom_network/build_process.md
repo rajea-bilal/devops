@@ -10,7 +10,7 @@ I built this project as part of my CoderCo DevOps learning to understand how net
 
 The goal was to host a website on an EC2 instance in a public subnet, with another EC2 instance in a private subnet. Along the way, I worked through a few mistakes that helped me understand what actually makes a subnet public and why creating a route table isn't enough on its own.
 
-The biggest error? My public route table had a route to the internet gateway, but I hadn't explicitly associated it with my public subnet. So the website still wouldn't load.
+The biggest error was my public route table had a route to the internet gateway, but I hadn't explicitly associated it with my public subnet. So the website still wouldn't load.
 
 ## What I built
 
