@@ -6,12 +6,17 @@ const server = http.createServer((req, res) => {
 
   res.end(
     `<h1>Welcome to my Node app</h1>
-    <ol></ol>
+    <ol>
     <li>App code is pushed to Github</li>
     <li>That push triggers GitHub actions workflow</li>
-    <li>The workflow builds a Docker image of the repo</li>"
-    <li>Logs into Docker Hub using my credentials stored inside GitHub Secrets</li>"
-    <li>Pushes the image to Docker Hub</li>`,
+    <li>Starts a fresh ubuntu machine</li>
+    <li>Copies repo code onto the machine</li>
+    <li>Logs into Docker Hub using my credentials accesed from GitHub Secrets</li>
+    <li>Sets up the Docker build tool</li>
+     <li>Build Docker image from Dockerfile inside project folder</li>
+    <li>Pushes image to Docker Hub</li>
+    <li>Voila!</li>
+    </ol>`,
   );
 });
 
