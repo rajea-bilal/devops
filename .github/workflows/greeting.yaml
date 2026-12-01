@@ -1,5 +1,9 @@
 name: Greeting Workflow
-on: [push]
+on:
+  push:
+    paths: # only run when the CICD folder or this workflow changes
+      - "CICD/**"
+      - ".github/workflows/greeting.yaml"
 
 jobs: # jobs in the workflow
   greeting:
@@ -10,7 +14,7 @@ jobs: # jobs in the workflow
 
       - name: Run my greeting actions
         id: greet
-        uses: ./custom_actions
+        uses: ./CICD/custom_actions
         with:
           who-to-greet: Rajea # here we pass the input that will be read in the custom_actions folder
 
