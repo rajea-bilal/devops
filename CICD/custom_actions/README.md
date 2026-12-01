@@ -1,6 +1,8 @@
 # Greeting workflow
 
-So this is my own custom GitHub Action. It says hello to someone and records the time. It gets used by the workflow in .github/workflows/greeting.yaml, which runs every time I push code.
+So this is my own custom GitHub Action. It says hello to someone and records the time. It gets used by the workflow in .github/workflows/greeting.yaml, which runs every time I push changes to the CICD folder (or to the workflow file itself).
+
+The workflow file has to live in .github/workflows at the very top of the repo, otherwise GitHub doesn't find it. But the action itself can live anywhere, so I keep it in CICD/custom_actions with the rest of my CI/CD stuff.
 
 ## How the workflow file is set up
 
@@ -8,7 +10,11 @@ The whole file is the workflow. Inside it there's one job called greeting, and i
 
 ```yaml
 name: Greeting Workflow
-on: [push]
+on:
+  push:
+    paths: # only run when the CICD folder or this workflow changes
+      - "CICD/**"
+      - ".github/workflows/greeting.yaml"
 
 jobs: # jobs in the workflow
   greeting:
@@ -32,12 +38,12 @@ This copies my repo files onto the Ubuntu machine. If I didn't do this the machi
 ```yaml
 - name: Run my greeting actions
   id: greet
-  uses: ./custom_actions
+  uses: ./CICD/custom_actions
   with:
     who-to-greet: Rajea # here we pass the input that will be read in the custom_actions folder
 ```
 
-uses: ./custom_actions tells GitHub to go into the custom_actions folder and run the action in there. Then with: who-to-greet: Rajea is where I pass in the name.
+uses: ./CICD/custom_actions tells GitHub to go into the CICD/custom_actions folder and run the action in there. Then with: who-to-greet: Rajea is where I pass in the name.
 
 GitHub reads action.yaml first. That file says the action takes in one input (who-to-greet), gives back one output (time), and that it should run dist/index.js using node.
 
