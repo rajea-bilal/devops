@@ -3,7 +3,7 @@ name: Docker Pipeline
 on:
   push:
     paths:
-      - "CICD/**"
+      - "CICD/Projects/hello-docker-pipeline/**"
       - ".github/workflows/docker-pipeline.yaml"
 
 jobs:
@@ -26,5 +26,6 @@ jobs:
       - name: Build Docker image and push # builds Docker image from Dockerfile and pushes to Docker Hub
         uses: docker/build-push-action@v7
         with:
+          context: ./CICD/Projects/hello-docker-pipeline
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME}}/your-image:latest
+          tags: ${{ secrets.DOCKERHUB_USERNAME}}/hello-docker-pipeline:latest
