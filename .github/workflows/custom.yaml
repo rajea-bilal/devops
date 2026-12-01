@@ -1,0 +1,19 @@
+name: Custom Workflow using Custom actions
+on:
+  push:
+    paths:
+      - "CICD/**"
+      - ".github/workflows/custom.yaml"
+
+jobs:
+  build:
+    runs-on: "ubuntu-latest"
+
+    steps:
+      - name: check out the repo
+      - uses: actions/checkout@v2
+
+      - name: Run custom action
+        uses: ./CICD/custom_actions
+        with: # the input passed through
+          who-to-greet: Wonderful World
