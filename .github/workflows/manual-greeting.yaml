@@ -1,0 +1,24 @@
+name: Manual greeting
+
+on:
+  workflow_dispatch: # enables the Run workflow button
+    inputs:
+      person:
+        description: "Who would you like to greet"
+        type: string
+        required: true
+        default: "Rajea"
+
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v6
+
+      - name: Run my greeting actions
+        uses: ./CICD/custom_actions
+        with:
+          who-to-greet: ${{ inputs.person }}
+          # passes what i type into the existing action
