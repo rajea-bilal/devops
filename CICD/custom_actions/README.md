@@ -175,6 +175,63 @@ I typed in Beautiful viewer, and here's the result:
 
 The Run workflow button only shows up once the workflow file is on the main branch, so I had to push it first before I could see it.
 
+## Adding a second input
+
+Next I wanted to choose the greeting too, not just the name. So I added a second input called greeting to the manual workflow:
+
+```yaml
+      greeting:
+        description: "How would you like to be greeted"
+        type: string
+        required: true
+        default: "Hi"
+```
+
+and passed it into the action alongside the name:
+
+```yaml
+        with:
+          who-to-greet: ${{ inputs.person }}
+          greeting: ${{ inputs.greeting }}
+```
+
+Now when I click Run workflow there are two boxes, one for the name and one for the greeting.
+
+![Run workflow box with the second greeting input](second-input-manual-workflow.png)
+
+### The action had to change too
+
+Just adding the input to the workflow isn't enough. My action only understands the inputs listed in its own action.yaml, so I had to add greeting there as well:
+
+```yaml
+  greeting:
+    description: type of greeting
+    required: true
+    default: Hello
+```
+
+and then actually use it in index.js instead of the hardcoded Hello:
+
+```js
+const nameToGreet = core.getInput("who-to-greet");
+const typeOfGreeting = core.getInput("greeting");
+console.log(`${typeOfGreeting}, ${nameToGreet}`);
+```
+
+Because I changed index.js I had to run ncc build index.js again and commit the new dist/index.js, otherwise GitHub would still be running the old code that always said Hello.
+
+I typed in Assalamu alaykum and here's what it printed:
+
+![Manual greeting run printing Assalamu alaykum, Rajea](custom-greeting.png)
+
+### The warning in the screenshot
+
+You can see a warning at the top saying Unexpected input(s) 'greeting', valid inputs are ['who-to-greet', 'type-of-greeting']. That's because at first I called the input type-of-greeting in action.yaml but greeting in the workflow and in index.js. It still printed the right thing, but the names didn't match so GitHub complained. And the default in action.yaml was never being used, so my other two workflows (which don't pass a greeting) would have printed ", Rajea" with nothing in front.
+
+I renamed it to greeting in action.yaml so all three places match. The name has to be exactly the same in the workflow's with:, in action.yaml and in core.getInput().
+
+I set the default in action.yaml to Hello so my other two workflows still say Hello, Rajea and Hello, Wonderful World without me having to change them. The manual workflow still starts with Hi because it has its own default.
+
 ## Why there's a dist folder
 
 My index.js uses the @actions/core package but GitHub doesn't install packages for you. So before pushing I run this on my mac:

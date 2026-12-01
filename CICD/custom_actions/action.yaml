@@ -8,10 +8,10 @@ inputs:
     required: true
     default: Friend
 
-  type-of-greeting:
+  greeting:
     description: type of greeting
     required: true
-    default: Hi
+    default: Hello
 
 outputs: # the output from this github Action is called time
   time:
