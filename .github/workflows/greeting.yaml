@@ -2,7 +2,7 @@ name: Greeting Workflow
 on:
   push:
     paths: # only run when the CICD folder or this workflow changes
-      - "CICD/**"
+      - "CICD/custom_actions/**"
       - ".github/workflows/greeting.yaml"
 
 jobs: # jobs in the workflow
