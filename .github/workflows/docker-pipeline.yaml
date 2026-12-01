@@ -2,13 +2,13 @@ name: Docker Pipeline
 
 on:
   push:
-    path:
-      - "CICD/Projects/hello-docker-pipeline"
+    paths:
+      - "CICD/**"
       - ".github/workflows/docker-pipeline.yaml"
 
 jobs:
   build-docker:
-    runs-on: ubuntu-machine
+    runs-on: ubuntu-latest
 
     steps:
       - name: check out repo
