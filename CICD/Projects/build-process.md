@@ -6,14 +6,12 @@ I wanted to understand how the pieces connect: my code, the Dockerfile, the work
 
 ## What I built
 
-| Part | What it does |
-| --- | --- |
-| `server.js` | A tiny Node.js web server that returns one HTML page. |
-| `package.json` | Tells Node the project uses `import` syntax (`"type": "module"`). |
-| `Dockerfile` | The recipe Docker follows to package the app into an image. |
-| `.github/workflows/docker-pipeline.yaml` | The workflow that builds the image and pushes it to Docker Hub. |
-| GitHub Secrets | Store my Docker Hub username and access token so they never appear in my code. |
-| Docker Hub | Where the finished image is stored, so it can be pulled on any machine. |
+- `server.js` - a tiny Node.js web server that sends back one HTML page
+- `package.json` - mainly there so I can use `import` syntax
+- `Dockerfile` - the recipe Docker follows to package the app into an image
+- `.github/workflows/docker-pipeline.yaml` - the workflow that builds the image and pushes it to Docker Hub
+- GitHub Secrets - where I keep my Docker Hub username and token so they're not in my code
+- Docker Hub - where the finished image ends up, so I can pull it on any machine
 
 The full flow looks like this:
 
@@ -363,12 +361,12 @@ The full circle: my code went from my Mac to GitHub, GitHub Actions built it, pu
 
 ## What I learned
 
-- **CI/CD isn't a separate tool.** It's the automated process, and here it's written in the workflow file and run by GitHub Actions. Building the image is the CI part, and pushing it to Docker Hub is the CD part.
-- **A failed run is useful.** Each error log told me exactly what was wrong once I slowed down and read it.
-- **Access tokens have permissions.** A token that can log in can still be blocked from pushing.
-- **Path filters matter in a shared repo.** All my workflows live in one `.github/workflows` folder, so a broad filter like `CICD/**` means every push triggers every workflow. Each workflow should filter to its own project folder plus its own YAML file.
-- **Ctrl + C doesn't always stop a container.** Node running as the main process in Docker can ignore it, so the container keeps running and holds the port. `docker ps` shows what's running, and `docker stop` stops it.
-- **Pushing new code updates the image, not my Mac.** The new image replaces `latest` on Docker Hub, but I need to pull it again to see the changes locally. While I'm still editing, `npm start` is quicker.
+- This is the bit that confused me at first. CI/CD isn't a separate tool, it's just the name for the whole automated process. In this project it's the workflow file, and GitHub Actions is what runs it. Building the image is the CI part and pushing it to Docker Hub is the CD part.
+- The error logs actually tell you what's wrong. I just had to slow down and read them properly instead of panicking at the red cross.
+- A token can let you log in and still not let you push. Mine was read-only, so login worked fine and then the push got blocked.
+- All my workflows sit in the same .github/workflows folder, so if the path filter is too broad (I had CICD/\*\* at one point) one push sets off every workflow. Each workflow should only watch its own project folder and its own yaml file.
+- Ctrl + C didn't actually stop my container. Node inside Docker can ignore it, so the container kept running in the background and held on to port 3000. Next time I tried to run it I got "port is already allocated". docker ps shows what's running and docker stop stops it.
+- When I push new code the image on Docker Hub gets updated, but not the one on my Mac. I have to pull it again to see the changes. While I'm still editing it's way quicker to just run npm start.
 
 ## Next steps
 
