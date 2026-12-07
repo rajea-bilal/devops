@@ -6,7 +6,7 @@
 
 <img src="./images/architecture.png" alt="VPC architecture" width="500">
 
-I built this project as part of my CoderCo DevOps learning to understand how networking works in AWS. I wanted to create the resources myself and understand how they connect: the VPC, subnets, route tables, gateways and EC2 instances.
+I built this project as part of my DevOps learning to understand how networking works in AWS. I wanted to create the resources myself and understand how they connect: the VPC, subnets, route tables, gateways and EC2 instances.
 
 The goal was to host a website on an EC2 instance in a public subnet, with another EC2 instance in a private subnet. Along the way, I worked through a few mistakes that helped me understand what actually makes a subnet public and why creating a route table isn't enough on its own.
 
