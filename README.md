@@ -1,6 +1,6 @@
 # DevOps Learning Journey
 
-Notes, scripts, and projects from learning DevOps from the ground up — starting with the shell and Linux fundamentals, then networking, Git, Docker, AWS, and now infrastructure as code.
+Notes, scripts, and projects from learning DevOps from the ground up, starting with the shell and Linux fundamentals, then networking, Git, Docker, AWS, and now infrastructure as code.
 
 Everything here is written by me as I learn it. The goal is to explain concepts in plain language rather than collect commands I don't understand.
 
