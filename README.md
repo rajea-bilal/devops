@@ -20,7 +20,7 @@ What it involved: two Lambda functions (`POST /submit` saves a student, `GET /st
 
 **What I learnt the hard way:** working code isn't enough without the right execution role, and with Lambda proxy integration off, an HTTP 200 doesn't prove the backend succeeded. Testing WAF also showed that Postman's Cloud Agent sends from changing IPs, which splits per-IP rate limits. WAF was removed after testing to avoid ongoing costs.
 
-**→ [Full write-up, step by step with screenshots](AWS/Projects/Serverless_API_Lambda/build_process.md)**
+**→ [Full write-up, step by step with screenshots](AWS/Projects/Serverless_API_Lambda/README.md)**
 
 ---
 
@@ -61,8 +61,8 @@ What it involved: opening the right ports via Security Group firewall rules, und
 | Docker | [First Flask container](Docker/flask_app/README.md) | Containerising a small Flask app, and the six problems I hit along the way |
 | Docker | [Flask + MySQL](Docker/Guide/flask_app_sqldb.md) | Two containers on a custom network, finding each other by name |
 | Docker | [Flask + Redis with Docker Compose](Docker/Challenge/flask_redis_app/README.md) | Multi-container app with a Redis visit counter, persisted volumes, and NGINX load balancing across Flask replicas |
-| AWS | [Custom VPC](AWS/Projects/Custom_network/build_process.md) | A VPC with public and private subnets, route tables, an internet gateway, and EC2 instances in each |
-| AWS | [Serverless Student API](AWS/Projects/Serverless_API_Lambda/build_process.md) | API Gateway → Lambda → DynamoDB, with IAM, API keys, usage plans, and WAF rate limiting |
+| AWS | [Custom VPC](AWS/Projects/Custom_network/README.md) | A VPC with public and private subnets, route tables, an internet gateway, and EC2 instances in each |
+| AWS | [Serverless Student API](AWS/Projects/Serverless_API_Lambda/README.md) | API Gateway → Lambda → DynamoDB, with IAM, API keys, usage plans, and WAF rate limiting |
 | Terraform | [EC2 module](Terraform/Terraform_Registry/) | An EC2 instance moved into a reusable module with a `moved` block, and state migrated to an S3 backend |
 
 ---
