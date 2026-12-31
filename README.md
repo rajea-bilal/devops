@@ -1,14 +1,44 @@
 # DevOps Learning Journey
 
-Notes, scripts, and projects from learning DevOps from the ground up, starting with the shell and Linux fundamentals, then networking, Git, Docker, AWS, and now infrastructure as code.
+Notes, scripts, and projects from learning DevOps from the ground up, starting with the shell and Linux fundamentals, then networking, Git, Docker, AWS, infrastructure as code with Terraform, and now CI/CD with GitHub Actions.
 
 Everything here is written by me as I learn it. The goal is to explain concepts in plain language rather than collect commands I don't understand.
 
-**Currently learning:** Terraform — providers, modules, state, and remote backends.
+**Currently learning:** CI/CD with GitHub Actions — workflows, custom actions, secrets, and pipelines that build and push Docker images.
 
 ---
 
-## Featured project — Serverless Student API on AWS
+## Featured project — Hello Docker Pipeline with GitHub Actions
+
+I built a pipeline that packages a small Node.js app as a Docker image and pushes it to Docker Hub every time I push code, without me building or uploading anything by hand.
+
+![Every step of the GitHub Actions workflow passing](CICD/Projects/images/beauty.png)
+
+**Stack:** GitHub Actions · Docker (Buildx) · Docker Hub · GitHub Secrets · Node.js
+
+What it involved: a dependency-free Node.js server, a Dockerfile on a pinned `node:26-alpine` image, a Docker Hub access token stored as GitHub Secrets, and a workflow using Docker's official `login`, `setup-buildx` and `build-push` actions, filtered with `paths` so it only runs when this project changes.
+
+**What I learnt the hard way:** an invalid `runs-on` label doesn't fail, it waits forever for a runner. The build needs a `context` when the Dockerfile isn't at the repo root. A read-only token can log in but not push. And an image built on GitHub's `amd64` runner won't pull on an ARM Mac without `--platform linux/amd64`.
+
+**→ [Full write-up, step by step with screenshots](CICD/Projects/README.md)**
+
+---
+
+## Recent project — WordPress on AWS with Terraform
+
+I used Terraform to launch an EC2 instance into the default VPC, with a security group and its rules, and a user-data script that installs Nginx, PHP-FPM, MySQL and WordPress on first boot.
+
+![WordPress site running on EC2, provisioned with Terraform](Terraform/Projects/Deploy_Wordpress_Using_Terraform/images/installed-wordpress-on-aws.png)
+
+**Stack:** Terraform · AWS EC2 (Ubuntu) · Security groups · Nginx · PHP-FPM · MySQL · WordPress
+
+**What I learnt the hard way:** a successful `terraform apply` doesn't mean the startup script worked, so I learned to read the cloud-init logs. An Amazon Linux AMI broke my `apt-get` script, MySQL was killed for running out of memory on a `t3.micro`, and resizing changed the public IP, which WordPress had saved in its database.
+
+**→ [Full write-up, step by step with screenshots](Terraform/Projects/Deploy_Wordpress_Using_Terraform/README.md)**
+
+---
+
+## Earlier project — Serverless Student API on AWS
 
 I built one API request's full journey end to end: from Postman, through API Gateway, into a Lambda function, to a DynamoDB table and back. The goal was to understand which services a request touches, how they connect, and which permissions each one needs.
 
@@ -34,7 +64,7 @@ I took my Next.js portfolio off Vercel and deployed it to a Linux server I confi
 
 What it involved: opening the right ports via Security Group firewall rules, understanding NGINX's `sites-available` / `sites-enabled` symlink model, serving a static build from `/var/www`, issuing and deploying a TLS certificate, and repointing DNS to the EC2 public IP.
 
-**Where it ended up:** the portfolio is back on Vercel today, and that's the most useful thing this project taught me. Serving a static export by hand meant every content change was a manual rebuild, re-upload, and reload on the server. There was no path from "commit" to "live" that didn't involve me SSH-ing in. That gap is precisely what CI/CD pipelines exist to close, and hitting it deliberately is why it's next on my list. The server work did its job: I now know what Vercel is automating for me.
+**Where it ended up:** the portfolio is back on Vercel today, and that's the most useful thing this project taught me. Serving a static export by hand meant every content change was a manual rebuild, re-upload, and reload on the server. There was no path from "commit" to "live" that didn't involve me SSH-ing in. That gap is precisely what CI/CD pipelines exist to close, and hitting it deliberately is why I went on to learn CI/CD (see the Docker pipeline above). The server work did its job: I now know what Vercel is automating for me.
 
 **→ [Full write-up, step by step with screenshots](Networking/Deployment_project/README.md)**
 
@@ -50,7 +80,8 @@ What it involved: opening the right ports via Security Group firewall rules, und
 | [Git](Git/) | Branching, rebasing, undoing changes, stashing, hooks, remotes, secrets, Git at scale | Notes complete |
 | [Docker](Docker/) | Images, Dockerfiles, multi-stage builds, volumes, networking, Compose, pushing to Docker Hub and Amazon ECR | Complete |
 | [AWS](AWS/) | IAM, EC2, storage, load balancers, containers (ECS/EKS), VPC networking, Route 53, serverless — plus two projects | Complete |
-| [Terraform](Terraform/) | Providers, an EC2 module, `moved` blocks, and remote state in S3 | In progress |
+| [Terraform](Terraform/) | Providers, an EC2 module, `moved` blocks, remote state in S3, data vs. resource blocks, user-data scripts | Complete |
+| [CI/CD](CICD/) | GitHub Actions workflows, path filters, secrets, manual triggers with inputs, a custom JavaScript action, and a Docker build-and-push pipeline | In progress |
 
 ### Projects
 
@@ -64,6 +95,9 @@ What it involved: opening the right ports via Security Group firewall rules, und
 | AWS | [Custom VPC](AWS/Projects/Custom_network/README.md) | A VPC with public and private subnets, route tables, an internet gateway, and EC2 instances in each |
 | AWS | [Serverless Student API](AWS/Projects/Serverless_API_Lambda/README.md) | API Gateway → Lambda → DynamoDB, with IAM, API keys, usage plans, and WAF rate limiting |
 | Terraform | [EC2 module](Terraform/Terraform_Registry/) | An EC2 instance moved into a reusable module with a `moved` block, and state migrated to an S3 backend |
+| Terraform | [WordPress on AWS](Terraform/Projects/Deploy_Wordpress_Using_Terraform/README.md) | EC2, security group rules and a user-data script that installs Nginx, PHP-FPM, MySQL and WordPress |
+| CI/CD | [Custom greeting action](CICD/custom_actions/README.md) | My own JavaScript GitHub Action with inputs and outputs, run on push and from a manual workflow with inputs |
+| CI/CD | [Hello Docker Pipeline](CICD/Projects/README.md) | GitHub Actions builds a Node.js app's Docker image and pushes it to Docker Hub on every push |
 
 ---
 
@@ -81,7 +115,9 @@ What it involved: opening the right ports via Security Group firewall rules, und
 
 **September – October 2026 — AWS.** Worked through IAM, EC2, storage, load balancers, containers, VPC networking, and Route 53. Built a custom VPC by hand, then a serverless API with Lambda, DynamoDB, API keys, and WAF.
 
-**Now — Terraform.** Turning the infrastructure I built by hand into code: an EC2 module, refactoring with `moved` blocks, and moving state to an S3 backend.
+**October – November 2026 — Terraform.** Turning the infrastructure I built by hand into code: an EC2 module, refactoring with `moved` blocks, moving state to an S3 backend, then deploying WordPress on EC2 with a user-data script.
+
+**Now — CI/CD.** GitHub Actions from first workflow to a real pipeline: secrets, path filters, manual triggers with inputs, a custom JavaScript action, and a workflow that builds a Docker image and pushes it to Docker Hub.
 
 ---
 
@@ -114,8 +150,15 @@ What it involved: opening the right ports via Security Group firewall rules, und
 │   └── Projects/
 │       ├── Custom_network/      #   Custom VPC build
 │       └── Serverless_API_Lambda/  # API Gateway + Lambda + DynamoDB
-└── Terraform/
-    └── Terraform_Registry/      #   EC2 module with S3 remote state
+├── Terraform/
+│   ├── Terraform_Registry/      #   EC2 module with S3 remote state
+│   └── Projects/
+│       └── Deploy_Wordpress_Using_Terraform/  # EC2 + Nginx + PHP + MySQL + WordPress
+├── CICD/
+│   ├── custom_actions/          #   Custom JavaScript GitHub Action (greeting)
+│   └── Projects/
+│       └── hello-docker-pipeline/  # Node.js app built and pushed by GitHub Actions
+└── .github/workflows/           # GitHub Actions workflows (must live at the repo root)
 ```
 
 ---
